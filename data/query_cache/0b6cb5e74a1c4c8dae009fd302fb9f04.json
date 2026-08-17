@@ -1,0 +1,67 @@
+{
+  "query_id": "0b6cb5e74a1c4c8dae009fd302fb9f04",
+  "created_at": "2026-08-17T21:47:15.120654+00:00",
+  "ttl_seconds": 3600,
+  "expires_at": "2026-08-17T22:47:15.120654+00:00",
+  "index_name": "default",
+  "k": 5,
+  "metric": "Euclidean",
+  "query_summary": "pid=EXAMPLE_000001 age=65 gender=M dx=I10 other='E11.9'",
+  "hits": [
+    {
+      "rank": 1,
+      "patient_id": "EXAMPLE_001632",
+      "distance": 3.9536454677581787,
+      "similarity_pct": 6.55,
+      "primary_diagnosis": "E11.9",
+      "other_diagnoses": "N18.9;E10.9",
+      "age": 52,
+      "gender": "M",
+      "discharge_date": "2025-09-27"
+    },
+    {
+      "rank": 2,
+      "patient_id": "EXAMPLE_001239",
+      "distance": 3.972062110900879,
+      "similarity_pct": 6.11,
+      "primary_diagnosis": "E03.9",
+      "other_diagnoses": "I21.0;I10",
+      "age": 46,
+      "gender": "M",
+      "discharge_date": "2023-11-04"
+    },
+    {
+      "rank": 3,
+      "patient_id": "EXAMPLE_000263",
+      "distance": 4.116189956665039,
+      "similarity_pct": 2.71,
+      "primary_diagnosis": "K59.0",
+      "other_diagnoses": "E78.5",
+      "age": 45,
+      "gender": "M",
+      "discharge_date": "2023-04-06"
+    },
+    {
+      "rank": 4,
+      "patient_id": "EXAMPLE_001766",
+      "distance": 4.144832611083984,
+      "similarity_pct": 2.03,
+      "primary_diagnosis": "E03.9",
+      "other_diagnoses": "J18.9;I21.0",
+      "age": 79,
+      "gender": "M",
+      "discharge_date": "2024-03-11"
+    },
+    {
+      "rank": 5,
+      "patient_id": "EXAMPLE_000108",
+      "distance": 4.230721950531006,
+      "similarity_pct": 0.0,
+      "primary_diagnosis": "E78.5",
+      "other_diagnoses": "I10",
+      "age": 51,
+      "gender": "F",
+      "discharge_date": "2023-01-03"
+    }
+  ]
+}

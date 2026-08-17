@@ -1,0 +1,225 @@
+/* 相似病历检索系统 · 内嵌页面样式
+ *
+ * 设计原则：
+ * - 白底 + 简洁表格，避免与 HIS 原生界面冲突
+ * - iframe 响应式（最大宽度 900px）
+ * - 警示色统一使用红色系 var(--srs-warn)
+ * - 表单字段统一浅灰边框，圆角 3px
+ */
+
+:root {
+  --srs-primary: #0b6e4f;
+  --srs-primary-dark: #08573e;
+  --srs-warn: #b00020;
+  --srs-text: #1f2329;
+  --srs-muted: #6b7280;
+  --srs-border: #d8dde2;
+  --srs-bg: #ffffff;
+  --srs-row-alt: #f7f9fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: var(--srs-text);
+  background: var(--srs-bg);
+  margin: 0 auto;
+  padding: 16px;
+  max-width: 900px;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 20px;
+  color: var(--srs-primary);
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  color: var(--srs-muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.disclaimer {
+  background: #fff3f3;
+  border-left: 4px solid var(--srs-warn);
+  color: var(--srs-warn);
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 6px 0;
+  color: var(--srs-text);
+}
+
+form {
+  border: 1px solid var(--srs-border);
+  padding: 12px;
+  border-radius: 4px;
+  background: var(--srs-bg);
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: var(--srs-muted);
+}
+
+label > span { margin-bottom: 2px; }
+
+input, select, textarea {
+  padding: 6px 8px;
+  border: 1px solid var(--srs-border);
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--srs-text);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--srs-primary);
+  outline-offset: -1px;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 3px;
+  background: var(--srs-primary);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover:not(:disabled) { background: var(--srs-primary-dark); }
+
+button.secondary {
+  background: #6b7280;
+}
+button.secondary:hover:not(:disabled) { background: #4b5563; }
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--srs-muted);
+  margin-left: auto;
+}
+
+.results {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--srs-border);
+  text-align: left;
+}
+
+th {
+  background: var(--srs-row-alt);
+  font-weight: 600;
+}
+
+tr:nth-child(even) td { background: var(--srs-row-alt); }
+
+.bar-track {
+  display: inline-block;
+  width: 100px;
+  height: 10px;
+  background: #eef2f5;
+  border-radius: 5px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--srs-primary) 0%, #14a37f 100%);
+  transition: width 0.3s ease;
+}
+
+.empty {
+  color: var(--srs-muted);
+  font-style: italic;
+  padding: 12px;
+}
+
+.error-banner {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fff3f3;
+  border-left: 4px solid var(--srs-warn);
+  color: var(--srs-warn);
+  font-size: 13px;
+  border-radius: 3px;
+  white-space: pre-wrap;
+}
+
+.footer-note {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--srs-border);
+  color: var(--srs-muted);
+  font-size: 12px;
+}
+
+details summary {
+  cursor: pointer;
+  color: var(--srs-primary);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+details[open] fieldset { margin-top: 6px; }
+
+/* 加载中遮罩 */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--srs-muted);
+  z-index: 100;
+}

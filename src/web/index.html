@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>相似病历检索系统 · 工作站内嵌页</title>
+  <link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+
+<h1>相似病历检索系统</h1>
+<div class="subtitle">医生工作站内嵌辅助页 · 输入当前患者特征 → 1 秒内返回 Top-K 最相似既往病历</div>
+
+<div class="disclaimer" id="disclaimer-banner">
+  ⚠️ 本页输出为<strong>决策参考 / 科研入组草稿</strong>，<strong>不作为诊断依据</strong>。
+  结果由医生人工复核后导出。
+</div>
+
+<div class="section-title">一、当前患者特征</div>
+<form id="search-form" autocomplete="off">
+  <fieldset>
+    <label>
+      <span>病案号（可选 / 仅审计追溯）</span>
+      <input id="patient_id" name="patient_id" placeholder="EXAMPLE_000001" />
+    </label>
+    <label>
+      <span>主要诊断 ICD-10（必填）</span>
+      <input id="primary_diagnosis" name="primary_diagnosis" placeholder="I10" required />
+    </label>
+    <label>
+      <span>其他诊断（; 分隔）</span>
+      <input id="other_diagnoses" name="other_diagnoses" placeholder="E11.9;J45" />
+    </label>
+    <label>
+      <span>年龄</span>
+      <input id="age" name="age" type="number" min="0" max="120" value="65" required />
+    </label>
+    <label>
+      <span>性别</span>
+      <select id="gender" name="gender">
+        <option value="M">男 (M)</option>
+        <option value="F">女 (F)</option>
+      </select>
+    </label>
+    <label>
+      <span>出院时间（YYYY-MM-DD）</span>
+      <input id="discharge_date" name="discharge_date" placeholder="2024-05-12" value="2024-05-12" required />
+    </label>
+    <label>
+      <span>用药 ATC（; 分隔，最多 5 个）</span>
+      <input id="medications" name="medications" placeholder="A10BA02;C09AA01" />
+    </label>
+    <label>
+      <span>Top-K（默认 10，上限 100）</span>
+      <input id="k" name="k" type="number" min="1" max="100" value="5" />
+    </label>
+  </fieldset>
+
+  <details>
+    <summary>可选：检验数值（缺则用训练集均值 + mask 位）</summary>
+    <fieldset>
+      <label><span>白细胞 WBC ×10⁹/L</span><input id="lab_wbc" type="number" step="0.1" placeholder="7.2" /></label>
+      <label><span>血红蛋白 HGB g/L</span><input id="lab_hgb" type="number" step="0.1" placeholder="135" /></label>
+      <label><span>血糖 GLU mmol/L</span><input id="lab_glu" type="number" step="0.1" placeholder="6.5" /></label>
+      <label><span>肌酐 CREA μmol/L</span><input id="lab_crea" type="number" step="0.1" placeholder="88" /></label>
+      <label><span>血小板 PLT ×10⁹/L</span><input id="lab_plt" type="number" step="1" placeholder="210" /></label>
+      <label><span>红细胞 RBC ×10¹²/L</span><input id="lab_rbc" type="number" step="0.1" placeholder="4.6" /></label>
+      <label><span>淋巴细胞 %</span><input id="lab_lymph_pct" type="number" step="0.1" placeholder="28.5" /></label>
+      <label><span>中性粒细胞 %</span><input id="lab_neut_pct" type="number" step="0.1" placeholder="62.1" /></label>
+    </fieldset>
+  </details>
+
+  <div class="actions">
+    <button type="submit" id="submit-btn">检索最相似病历</button>
+    <button type="button" class="secondary" id="reset-btn">重置表单</button>
+    <span class="status" id="status"></span>
+  </div>
+</form>
+
+<div class="section-title">二、Top-K 命中结果</div>
+<div class="results">
+  <table id="results-table" hidden>
+    <thead>
+      <tr>
+        <th>排名</th>
+        <th>病案号</th>
+        <th>距离</th>
+        <th>相似度</th>
+      </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+  </table>
+  <div class="empty" id="empty-hint">尚未提交查询；提交后 Top-K 命中结果将在此展示。</div>
+</div>
+
+<div id="export-actions" hidden style="margin-top: 10px;">
+  <button type="button" id="export-btn">导出 CSV（UTF-8 with BOM，Excel 可直开）</button>
+  <span class="status" id="export-status"></span>
+</div>
+
+<div id="error-banner" class="error-banner" hidden></div>
+
+<div class="footer-note">
+  本服务不写入 HIS / EMR / 病案库；检索结果仅作医生人工复核参考。所有查询会留痕于审计日志（不向医院外发送）。
+</div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

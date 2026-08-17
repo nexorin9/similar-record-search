@@ -1,0 +1,1 @@
+"""Core retrieval engine: ANN index abstractions, metrics, persistence."""

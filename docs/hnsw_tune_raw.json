@@ -1,0 +1,70 @@
+{
+  "n_points": 500,
+  "dim": 16,
+  "n_queries": 100,
+  "seed": 42,
+  "default": {
+    "ef_search": 50,
+    "M": 16,
+    "ef_build": 200,
+    "recall_at_10": 0.9990000000000001,
+    "recall_at_100": 0.9995,
+    "latency_mean_ms": 7.107031679479405,
+    "latency_p50_ms": 6.365999986883253,
+    "latency_p95_ms": 12.20762280281633,
+    "memory_peak_kb": 819.5,
+    "build_seconds": 5.34
+  },
+  "recommended": null,
+  "reason": "默认配置 (ef_search=50, M=16, ef_build=200) 已为帕累托最优，网格搜索未发现 recall +5% 或 latency -30% 的更优组合。",
+  "rows": [
+    {
+      "ef_search": 50,
+      "M": 16,
+      "ef_build": 100,
+      "recall_at_10": 0.9990000000000001,
+      "recall_at_100": 0.9995,
+      "latency_mean_ms": 7.42236701073125,
+      "latency_p50_ms": 6.9564374862238765,
+      "latency_p95_ms": 13.56598058482632,
+      "memory_peak_kb": 868.8,
+      "build_seconds": 5.601
+    },
+    {
+      "ef_search": 200,
+      "M": 16,
+      "ef_build": 100,
+      "recall_at_10": 1.0,
+      "recall_at_100": 1.0,
+      "latency_mean_ms": 9.949909527786076,
+      "latency_p50_ms": 9.441707981750369,
+      "latency_p95_ms": 15.492296463344246,
+      "memory_peak_kb": 820.9,
+      "build_seconds": 5.455
+    },
+    {
+      "ef_search": 50,
+      "M": 16,
+      "ef_build": 200,
+      "recall_at_10": 0.9990000000000001,
+      "recall_at_100": 0.9995,
+      "latency_mean_ms": 7.107031679479405,
+      "latency_p50_ms": 6.365999986883253,
+      "latency_p95_ms": 12.20762280281633,
+      "memory_peak_kb": 819.5,
+      "build_seconds": 5.34
+    },
+    {
+      "ef_search": 200,
+      "M": 16,
+      "ef_build": 200,
+      "recall_at_10": 1.0,
+      "recall_at_100": 1.0,
+      "latency_mean_ms": 9.385848342208192,
+      "latency_p50_ms": 9.260208520572633,
+      "latency_p95_ms": 15.017340320628131,
+      "memory_peak_kb": 817.6,
+      "build_seconds": 4.632
+    }
+  ]
+}

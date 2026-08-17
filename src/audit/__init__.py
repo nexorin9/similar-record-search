@@ -1,0 +1,1 @@
+"""Append-only audit log for search/rebuild/export events."""

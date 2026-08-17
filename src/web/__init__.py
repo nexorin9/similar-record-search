@@ -1,0 +1,1 @@
+"""Embedded static web page for doctor workstation iframe."""

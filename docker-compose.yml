@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# 相似病历检索系统 — 单服务 docker-compose
+# ---------------------------------------------------------------------------
+# 用法：
+#   docker compose build
+#   docker compose up -d
+#   curl http://127.0.0.1:8000/healthz
+#   docker compose down
+#
+# 部署说明：
+# - data/  卷挂载：保留索引（data/index/）与样例 CSV
+# - logs/  卷挂载：审计日志（logs/audit.jsonl）
+# - 可通过环境变量覆盖 SRS_INDEX_DIR / SRS_METRIC / SRS_INDEX_TYPE
+# ---------------------------------------------------------------------------
+
+services:
+  similar-record-search:
+    container_name: similar-record-search
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # 仅文档化；构建时未读取额外 args
+        BUILD_DATE: docs-build
+    image: similar-record-search:0.1.0
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # 索引与样例数据持久化（容器重建不丢）
+      - ./data:/app/data
+      # 审计日志持久化（loguru / 自实现 JSONL 都落在 logs/）
+      - ./logs:/app/logs
+    environment:
+      SRS_INDEX_DIR: "data/index"
+      SRS_QUERY_CACHE_DIR: "data/query_cache"
+      SRS_STATIC_DIR: "src/web"
+      SRS_METRIC: "Euclidean"
+      SRS_INDEX_TYPE: "hnsw"
+      # 关闭 reload（容器内是生产模式）
+      UVICORN_RELOAD: "false"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

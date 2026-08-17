@@ -1,0 +1,74 @@
+# ---- VCS / 仓库元数据 ----
+.git
+.gitignore
+.gitattributes
+.github
+.gitlab-ci.yml
+
+# ---- Python 构建 / 缓存 ----
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg
+*.egg-info
+.eggs
+build/
+dist/
+*.whl
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---- 运行时数据 / 日志（容器卷挂载会重新生成）----
+logs/
+data/index/
+data/query_cache/
+data/registry.json
+tmp/
+temp/
+.cache/
+
+# ---- 虚拟环境 / 凭据 / 本地配置 ----
+.venv/
+venv/
+env/
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# ---- IDE / 编辑器 ----
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ---- 文档 / 测试（运行时不需要；保留 docs/ 与 README.md）----
+tests/
+*.test
+.pytest.ini
+.mypy.ini
+.ruff.toml
+.python-version
+
+# ---- Node（以防误加入前端）----
+node_modules/
+.next/
+.nuxt/
+
+# ---- 编排层 / CI 产物 ----
+Dockerfile.bak
+docker-compose.bak
+docker-compose.override.yml
+
+# ---- Round 元数据 ----
+score.json
+discoveries.md

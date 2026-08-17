@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing / type / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Node / frontend (if any)
+node_modules/
+.next/
+.nuxt/
+.parcel-cache/
+
+# Runtime data & logs
+data/index/
+logs/
+tmp/
+temp/
+.cache/
+*.log
+*.tmp
+*.temp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets / local config — never commit
+.env
+.env.*
+!.env.example
+
+# Round metadata — must never enter project subdir
+score.json
+
+# Keep sample data and QR code committed
+!qrcode.jpg
+!data/sample_records.csv
